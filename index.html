@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Steve Nguyen | Analytics & IT</title>
+<meta name="description" content="Steve Nguyen, MIS and Business Analytics at Carlson. Sourcing analytics, optimization models, and IT support.">
+<meta property="og:title" content="Steve Nguyen | Analytics & IT">
+<meta property="og:description" content="Two in-depth case studies and three results from the job, with the numbers behind each one.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet and confident, the way an analyst's write-up reads late at night
+   IDEA: a case file. A fixed profile panel on the left, the evidence scrolling on the right
+   PICTURE: 137 dots, one per General Mills hotel; a toggle shows them collapsing to 38 partners
+   COLOUR+TYPE: plum-black ground in both themes, white text, rose for results, dusk for context; Inter Tight + Inter
+   LAYOUT: sticky left panel (stacks on top on phones); case studies are long-form, job results are compact rows */
+:root{color-scheme:dark;--bg:#1a0f1f;--bg2:#221628;--bg3:#2c1e33;--ink:#f7f2f8;--mut:#b9a9c2;--dim:#8f7aa8;--rose:#ff8fa3;--line:#3a2a42}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--rose)}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-weight:300;font-size:clamp(32px,4.2vw,50px)}
+h3{font-weight:500;font-size:20px}
+p{margin:0 0 14px}
+.mut{color:var(--mut)}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:9;background:var(--ink);color:var(--bg);padding:8px 12px}
+:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+
+/* layout */
+.shell{display:grid;grid-template-columns:360px minmax(0,1fr)}
+aside.panel{position:sticky;top:0;height:100vh;overflow:auto;padding:40px 32px;border-right:1px solid var(--line);background:var(--bg2);display:flex;flex-direction:column;gap:28px}
+main{padding:0 max(5vw,20px) 40px;max-width:1080px}
+section{padding:72px 0;border-bottom:1px solid var(--line)}
+section:last-child{border-bottom:0}
+
+/* panel */
+.mono{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--rose);color:var(--bg);font:600 22px "Inter Tight",sans-serif}
+.panel h1{font-weight:500;font-size:30px;margin-top:16px}
+.panel .role{color:var(--mut);margin:8px 0 0;font-size:15px}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--ink);margin-top:14px}
+.status::before{content:"";width:8px;height:8px;border-radius:50%;background:#7be0a5}
+.panel nav{display:flex;flex-direction:column}
+.panel nav a{color:var(--mut);text-decoration:none;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.panel nav a:hover,.panel nav a.here{color:var(--ink)}
+.panel nav a.here::before{content:"→ ";color:var(--rose)}
+.reach{font-size:14px;display:grid;gap:10px}
+.reach div{display:grid;gap:1px}
+.reach span{color:var(--dim);font-size:13px}
+.reach a{color:var(--ink);text-decoration:none;overflow-wrap:anywhere}
+.reach a:hover{color:var(--rose)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer;text-decoration:none}
+.btn.fill{background:var(--rose);border-color:var(--rose);color:var(--bg)}
+.btn:hover{border-color:var(--rose)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+
+/* intro + picture */
+.intro{padding-top:64px}
+.intro h2{font-size:clamp(34px,4.8vw,58px);max-width:18ch}
+.intro .lede{font-size:18px;color:var(--mut);max-width:60ch;margin:22px 0 0}
+.stage{margin-top:40px;background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,36px);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:center}
+.dots{display:grid;grid-template-columns:repeat(17,minmax(0,1fr));gap:clamp(4px,.8vw,8px)}
+.dots i{aspect-ratio:1;border-radius:50%;background:var(--bg3);transition:background .5s,transform .5s;transition-delay:var(--d)}
+.dots i.on{background:var(--rose);transform:scale(1.08)}
+.readout .k{font:300 clamp(48px,6vw,76px)/1 "Inter Tight",sans-serif;color:var(--rose)}
+.readout .k small{font-size:.4em;color:var(--mut);margin-left:6px}
+.readout p{color:var(--mut);margin:10px 0 18px;min-height:3.2em}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{min-height:40px;padding:0 16px;border:0;border-radius:999px;background:none;color:var(--mut);font:500 14px Inter,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.stage .foot{grid-column:1/-1;font-size:13px;color:var(--dim);margin:0}
+
+/* case studies */
+.kicker{color:var(--dim);font-size:14px;margin-bottom:10px}
+.case h2{margin-bottom:16px}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:28px 0}
+.facts div{background:var(--bg);padding:18px 18px 16px}
+.facts b{display:block;font:300 clamp(26px,3vw,36px)/1.05 "Inter Tight",sans-serif;white-space:nowrap}
+.facts b.r{color:var(--rose)}
+.facts span{font-size:13px;color:var(--mut)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);margin-top:28px}
+.block h3{margin-bottom:10px}
+.block ul{margin:0;padding-left:18px}.block li{margin:6px 0}
+.panelbox{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:22px}
+.panelbox h3{font-size:16px;margin-bottom:4px}
+.panelbox .cap{font-size:13px;color:var(--mut);margin-bottom:16px}
+.hb{display:grid;grid-template-columns:8.5em minmax(0,1fr) 5.5em;gap:10px;align-items:center;margin:9px 0;font-size:14px}
+.hb .l{color:var(--mut)}
+.hb .v{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.hb .t{height:12px;background:var(--bg3);border-radius:6px;overflow:hidden}
+.hb .f{height:100%;background:var(--dim);border-radius:6px}
+.hb .f.r{background:var(--rose)}
+.formula{font:14px/1.7 Inter,sans-serif;background:var(--bg3);border-radius:10px;padding:14px 16px;margin:0 0 10px;color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--mut);font-weight:500}
+tr.tot td{font-weight:600;border-bottom:0}
+.note{font-size:13px;color:var(--dim);margin-top:12px}
+.dl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:28px}
+.dl span{font-size:14px;color:var(--mut)}
+
+/* job results */
+.logs{margin-top:28px;border-top:1px solid var(--line)}
+.log{display:grid;grid-template-columns:minmax(0,13rem) minmax(0,1fr);gap:24px;padding:28px 0;border-bottom:1px solid var(--line)}
+.log .big{font:300 clamp(36px,4.4vw,52px)/1 "Inter Tight",sans-serif;color:var(--rose);white-space:nowrap}
+.log .big small{display:block;font:400 13px/1.4 Inter,sans-serif;color:var(--mut);margin-top:8px;white-space:normal}
+.log h3{margin-bottom:4px}
+.log .where{font-size:14px;color:var(--dim);margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--bg3);color:var(--mut)}
+
+/* timeline + about */
+.tl{list-style:none;margin:28px 0 0;padding:0}
+.tl li{display:grid;grid-template-columns:11rem minmax(0,1fr);gap:20px;padding:18px 0;border-bottom:1px solid var(--line)}
+.tl .when{color:var(--dim);font-size:14px}
+.tl .org{color:var(--mut);font-size:15px}
+.tl .new{display:inline-block;font-size:12px;background:var(--rose);color:var(--bg);border-radius:999px;padding:1px 9px;margin-left:6px;vertical-align:middle}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:28px}
+.grid3 h3{font-size:17px;margin-bottom:8px}
+.grid3 p{font-size:15px;color:var(--mut)}
+
+.end{padding:56px 0 24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:end}
+.end h2{max-width:16ch}
+footer{font-size:13px;color:var(--dim);padding:24px 0 0}
+
+@media(max-width:1000px){
+  .shell{grid-template-columns:1fr}
+  aside.panel{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:28px max(5vw,20px)}
+  .panel nav{flex-direction:row;flex-wrap:wrap;gap:4px 18px}
+  .panel nav a{border:0;padding:6px 0}
+  .reach{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+}
+@media(max-width:760px){
+  .stage,.cols,.grid3{grid-template-columns:1fr}
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .log,.tl li{grid-template-columns:1fr;gap:8px}
+  section{padding:52px 0}
+  .hb{grid-template-columns:6.5em minmax(0,1fr) 4.6em}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.dots i{transition:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#cases">Skip to the case studies</a>
+<div class="shell">
+
+<aside class="panel">
+  <div>
+    <div class="mono" aria-hidden="true">SN</div>
+    <h1>Steve Nguyen</h1>
+    <p class="role">MIS &amp; Business Analytics, Carlson School of Management, University of Minnesota. Class of December 2027.</p>
+    <div class="status">Open to Summer 2027 internships</div>
+  </div>
+  <nav aria-label="Sections">
+    <a href="#top">Overview</a>
+    <a href="#general-mills">General Mills sourcing</a>
+    <a href="#rci">RCI production model</a>
+    <a href="#on-the-job">Results on the job</a>
+    <a href="#experience">Experience</a>
+    <a href="#about">Skills &amp; background</a>
+  </nav>
+  <div class="reach">
+    <div><span>Email</span><a href="mailto:nguyenthanhnhan02092005@gmail.com">nguyenthanhnhan02092005@gmail.com</a></div>
+    <div><span>Phone</span><a href="tel:+19522013879">+1 (952) 201-3879</a></div>
+    <div><span>LinkedIn</span><a href="https://www.linkedin.com/in/stevenhannguyen29/" target="_blank" rel="noopener">in/stevenhannguyen29</a></div>
+    <div class="btns"><button class="btn fill" id="copy" type="button">Copy email</button><a class="btn" href="Steve_Nguyen_Resume.pdf" target="_blank" rel="noopener">Resume</a></div>
+  </div>
+</aside>
+
+<main>
+  <section class="intro" id="top">
+    <h2>I turn messy operations data into decisions that save money and time.</h2>
+    <p class="lede">I study information systems and analytics, and I work on the University of Minnesota's IT service desk. Below are two case studies in full, followed by three results from jobs I've held.</p>
+
+    <div class="stage" aria-labelledby="stage-h">
+      <div class="dots" id="dots" role="img" aria-label="137 dots, one for each hotel General Mills used"></div>
+      <div class="readout">
+        <div class="kicker" id="stage-h">General Mills hotel spend, FY24</div>
+        <div class="k" id="k">19<small>of 137 hotels</small></div>
+        <p id="kp">Only 19 hotels booked enough nights to qualify for a large-market corporate discount.</p>
+        <div class="seg" role="group" aria-label="Before or after consolidation">
+          <button type="button" aria-pressed="true" data-v="before">Today</button>
+          <button type="button" aria-pressed="false" data-v="after">Our plan</button>
+        </div>
+      </div>
+      <p class="foot">One dot per hotel. From the General Mills strategic sourcing case below.</p>
+    </div>
+  </section>
+
+  <div id="cases"></div>
+  <section class="case" id="general-mills">
+    <div class="kicker">Case study · Spend analytics · March 2026 · Team of three</div>
+    <h2>General Mills: consolidating $5.5M in hotel spend</h2>
+    <p class="mut" style="max-width:66ch">General Mills had no central booking for business travel, so its employees spread 39,950 room nights across 137 hotels. Because the volume was so scattered, most hotels never reached the threshold for a volume discount. With My Nguyen and Huyen Le, I analyzed the spend city by city and built a consolidation plan.</p>
+
+    <div class="facts">
+      <div><b>$5.53M</b><span>annual hotel spend</span></div>
+      <div><b>137</b><span>hotels used</span></div>
+      <div><b>$130</b><span>largest price gap per night within one city</span></div>
+      <div><b class="r">$1.36M</b><span>projected annual savings</span></div>
+    </div>
+
+    <div class="cols">
+      <div class="block">
+        <h3>What we found</h3>
+        <ul>
+          <li>86% of hotels had fewer than 500 nights, too few to get a negotiated rate.</li>
+          <li>Some cities logged 1,700+ nights but still missed the 20% discount because the bookings were split across several hotels.</li>
+          <li>With no rate cap, nightly prices in the same city differed by as much as $130.</li>
+        </ul>
+        <h3 style="margin-top:22px">What we recommended</h3>
+        <ul>
+          <li>Pick one primary hotel and one or two backups per city, cutting 137 hotels to 38 primary partners.</li>
+          <li>Add Last Room Availability clauses so the negotiated rate holds during peak demand.</li>
+          <li>Require booking through one channel, with rate caps by market tier and compliance reporting.</li>
+        </ul>
+      </div>
+      <div>
+        <div class="panelbox">
+          <h3>One city: High River, Alberta</h3>
+          <p class="cap">4,667 nights a year across 4 hotels. Consolidated spend assumes 80% compliance.</p>
+          <div class="hb"><span class="l">Current</span><span class="t"><span class="f" style="width:100%"></span></span><span class="v">$612,219</span></div>
+          <div class="hb"><span class="l">Consolidated</span><span class="t"><span class="f r" style="width:75.6%"></span></span><span class="v">$462,985</span></div>
+          <p class="note">$149,234 saved in one city, a 24% reduction</p>
+        </div>
+        <div class="panelbox" style="margin-top:14px">
+          <h3>How we calculated savings</h3>
+          <p class="cap">We calculated savings city by city, then added the cities together.</p>
+          <div class="formula">Adjusted spend = (80% of nights × lowest rate) + (20% of nights × city average rate)</div>
+          <p class="note" style="margin:0">The 20% leakage covers last-minute trips, sold-out hotels and traveler choice. If every booking followed the plan, savings would reach $1.7M; we report the more realistic $1.36M.</p>
+        </div>
+      </div>
+    </div>
+    <div class="dl"><a class="btn" href="General_Mills_Strategic_Sourcing.pdf" target="_blank" rel="noopener">View the full deck (PDF)</a><span>Power BI · Excel · spend analysis</span></div>
+  </section>
+
+  <section class="case" id="rci">
+    <div class="kicker">Case study · Operations research · June 2026 · Individual</div>
+    <h2>RCI Cosmetics: what to make in-house and what to subcontract</h2>
+    <p class="mut" style="max-width:66ch">This Harvard Business case asks how to meet Q3 demand of 38,000 cartons when in-house labor and materials can't cover all of it. The board added one restriction: Hand Cream, the most proprietary product, can't go to an outside vendor. I built a linear program in Excel Solver to find the lowest-cost plan and presented the results in a Power BI dashboard.</p>
+
+    <div class="facts">
+      <div><b class="r">$1,368,178</b><span>minimum total cost</span></div>
+      <div><b>100%</b><span>of quarterly demand met</span></div>
+      <div><b>8 × 11</b><span>decision variables × constraints</span></div>
+      <div><b>2</b><span>constraints at full capacity</span></div>
+    </div>
+
+    <div class="cols">
+      <div>
+        <div class="panelbox">
+          <h3>Optimal plan, in cartons</h3>
+          <p class="cap">Hand Cream stays entirely in-house; Face Cream goes to the vendor.</p>
+          <div class="scroll">
+          <table>
+            <thead><tr><th>Method</th><th>Face</th><th>Body</th><th>Hand</th></tr></thead>
+            <tbody>
+              <tr><td>Shift 1</td><td>0</td><td>1,000</td><td>13,200</td></tr>
+              <tr><td>Shift 2</td><td>0</td><td>0</td><td>4,800</td></tr>
+              <tr><td>Vendor</td><td>12,000</td><td>7,000</td><td>—</td></tr>
+              <tr class="tot"><td>Total</td><td>12,000</td><td>8,000</td><td>18,000</td></tr>
+            </tbody>
+          </table>
+          </div>
+        </div>
+        <div class="panelbox" style="margin-top:14px">
+          <h3>Cost as demand grows</h3>
+          <p class="cap">I re-solved the model for each scenario. Each 10% of extra demand adds about $137K.</p>
+          <div class="hb"><span class="l">Q3 demand</span><span class="t"><span class="f" style="width:83.3%"></span></span><span class="v">$1.37M</span></div>
+          <div class="hb"><span class="l">+10%</span><span class="t"><span class="f" style="width:91.7%"></span></span><span class="v">$1.51M</span></div>
+          <div class="hb"><span class="l">+15%</span><span class="t"><span class="f" style="width:95.8%"></span></span><span class="v">$1.57M</span></div>
+          <div class="hb"><span class="l">+20%</span><span class="t"><span class="f r" style="width:100%"></span></span><span class="v">$1.64M</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="panelbox">
+          <h3>Resource use at the optimum</h3>
+          <p class="cap">Two resources are at 100%. These are what keep the company from making more in-house.</p>
+          <div id="util"></div>
+        </div>
+        <div class="block" style="margin-top:22px">
+          <h3>Recommendation</h3>
+          <ul>
+            <li>Adopt the optimal mix, which keeps all Hand Cream in-house and follows the board's restriction.</li>
+            <li>Add Stage 1 labor hours and scents and colors supply before demand grows. These two are the only constraints holding back in-house production.</li>
+            <li>Look into outsourcing intermediate inputs to free up Stage 1 labor without sharing product formulas.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="dl"><a class="btn" href="RCI_Production_Optimization.pdf" target="_blank" rel="noopener">View the full deck (PDF)</a><span>Excel Solver · linear programming · Power BI</span></div>
+  </section>
+
+  <section id="on-the-job">
+    <div class="kicker">Results on the job</div>
+    <h2>Smaller fixes with measurable results</h2>
+    <div class="logs" id="logs"></div>
+  </section>
+
+  <section id="experience">
+    <div class="kicker">Experience</div>
+    <h2>Where I've worked</h2>
+    <ol class="tl" id="tl"></ol>
+  </section>
+
+  <section id="about">
+    <div class="kicker">Skills &amp; background</div>
+    <h2>Tools I use, and where I come from</h2>
+    <div class="grid3">
+      <div><h3>Analytics</h3><p>Excel (Solver, Power Query, VBA), Power BI, RFM and ABC segmentation, linear programming, scenario analysis. Learning: SQL, Python.</p></div>
+      <div><h3>IT systems</h3><p>Active Directory, Microsoft Entra ID, JAMF, Windows and macOS, VPN and network troubleshooting, TeamDynamix, Jira Service Management.</p></div>
+      <div><h3>Education</h3><p>BSB in MIS &amp; Business Analytics, University of Minnesota (GPA 3.6). AA in Business, Saint Paul College (GPA 4.0, Honor Scholar, Dean's List every semester, PTK).</p></div>
+      <div><h3>Leadership</h3><p>External Vice President, Vietnamese International Student Association: I lead the finance and media teams and secured sponsors for the Tet Show. Operations Coordinator, Vietnamese Buddhist Youth Association: our fundraising has raised $3,500+.</p></div>
+      <div><h3>Background</h3><p>Before Minnesota, I ran a badminton shop in Ho Chi Minh City that sold mostly to local high schools and PE teachers. Running it is how I learned inventory and vendor management.</p></div>
+      <div><h3>Languages</h3><p>English and Vietnamese.</p></div>
+    </div>
+  </section>
+
+  <div class="end">
+    <h2>Looking for an analyst or IT Intern? Let's talk.</h2>
+    <div class="btns"><a class="btn fill" href="mailto:nguyenthanhnhan02092005@gmail.com">Email me</a><a class="btn" href="https://www.linkedin.com/in/stevenhannguyen29/" target="_blank" rel="noopener">LinkedIn</a></div>
+  </div>
+  <footer>© 2026 Steve Nguyen · Minneapolis, MN · nguyenthanhnhan02092005@gmail.com · +1 (952) 201-3879</footer>
+</main>
+</div>
+
+<script>
+{
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  /* hero dots: 137 hotels; 19 qualify today, 38 primary partners after */
+  const dotBox = document.getElementById('dots');
+  dotBox.innerHTML = Array.from({length:137}, (_, i) => `<i style="--d:${(i % 17) * 18}ms"></i>`).join('');
+  const dots = [...dotBox.children];
+  const states = {
+    before:{n:19, k:'19<small>of 137 hotels</small>', p:'Only 19 hotels booked enough nights to qualify for a large-market corporate discount.'},
+    after:{n:38, k:'38<small>primary partners</small>', p:'Each city gets one primary hotel and one or two backups, with 80% of nights booked there. Projected savings: $1.36M a year.'}
+  };
+  const k = document.getElementById('k'), kp = document.getElementById('kp');
+  const segBtns = document.querySelectorAll('.seg button');
+  const show = v => {
+    const s = states[v];
+    dots.forEach((d, i) => d.classList.toggle('on', i < s.n));
+    k.innerHTML = s.k; kp.textContent = s.p;
+    segBtns.forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
+  };
+  segBtns.forEach(b => b.addEventListener('click', () => show(b.dataset.v)));
+  show('before');
+
+  /* RCI utilization */
+  const util = [['Stage 1 labor, Shift 1',100],['Scents & colors',100],['Oil',78],['Emulsifiers',77],['Stage 2 labor, Shift 1',76],['Water',66],['Stage 1 labor, Shift 2',36],['Stage 2 labor, Shift 2',27]];
+  document.getElementById('util').innerHTML = util.map(([l, v]) =>
+    `<div class="hb"><span class="l">${esc(l)}</span><span class="t"><span class="f${v === 100 ? ' r' : ''}" style="width:${v}%"></span></span><span class="v">${v}%</span></div>`).join('');
+
+  /* job results */
+  const logs = [
+    {n:'−40%', s:'VPN ticket time, 30 → 18 min', t:'Wrote the service desk\'s VPN setup guide', w:'UMN Office of Information Technology · 2026',
+     d:'VPN failures were our most common ticket, and every agent fixed them a different way. I traced the pattern in TeamDynamix, collected input from users, and wrote one standard procedure. I also hold a 5/5 rating across 80+ user surveys and send fewer than 10% of my tickets to Tier 2.',
+     c:['TeamDynamix','Entra ID','JAMF','SOP writing']},
+    {n:'+15%', s:'donor response rate vs. the prior campaign', t:'Segmented alumni donors for tiered outreach', w:'University of Minnesota Foundation · 2025–26',
+     d:'I scored donors on recency, frequency and lifetime value, which uncovered a 35% gap in contributions between groups. Then I set up tiered campaigns in VanillaSoft with the Alumni Engagement team. Contributions rose 10% and staff spent 20% less time on outreach. I also cleaned 1,000+ CRM records so the call lists loaded correctly.',
+     c:['RFM analysis','VanillaSoft CRM','Excel']},
+    {n:'−35%', s:'working capital needed', t:'Found where my shop\'s overstock came from', w:"Shuttle Smash's Badminton Shop, Ho Chi Minh City · 2021–23",
+     d:'I built Power BI dashboards on stock levels, costs and supplier lead times. An ABC analysis showed that half of our overstock was Yonex products, so I set new reorder points and re-sourced through RFQs with 20+ vendors.',
+     c:['Power BI','ABC analysis','Vendor management']}
+  ];
+  document.getElementById('logs').innerHTML = logs.map(x => `
+    <article class="log">
+      <div class="big">${esc(x.n)}<small>${esc(x.s)}</small></div>
+      <div><h3>${esc(x.t)}</h3><div class="where">${esc(x.w)}</div><p class="mut">${esc(x.d)}</p>
+      <div class="chips">${x.c.map(c => `<span class="chip">${esc(c)}</span>`).join('')}</div></div>
+    </article>`).join('');
+
+  /* timeline */
+  const jobs = [
+    {w:'From Nov 30, 2026', t:'Student Lead, Student Service Desk', o:'University of Minnesota, Office of Information Technology', isNew:true},
+    {w:'Jun 2026 – Present', t:'Information Systems Specialist', o:'University of Minnesota, Office of Information Technology. I support 200+ users and close 50+ tickets a week.'},
+    {w:'Oct 2025 – Jun 2026', t:'Operations Analyst Assistant', o:'University of Minnesota Foundation. Donor analytics and CRM data quality.'},
+    {w:'Sep 2021 – May 2023', t:'Owner, Data & Operations', o:"Shuttle Smash's Badminton Shop, Ho Chi Minh City. Inventory, vendors and dashboards."}
+  ];
+  document.getElementById('tl').innerHTML = jobs.map(j => `
+    <li><span class="when">${esc(j.w)}</span><div><h3>${esc(j.t)}${j.isNew ? '<span class="new">New</span>' : ''}</h3><div class="org">${esc(j.o)}</div></div></li>`).join('');
+
+  /* copy email */
+  const copy = document.getElementById('copy');
+  copy.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText('nguyenthanhnhan02092005@gmail.com'); copy.textContent = 'Copied'; }
+    catch (e) { copy.textContent = 'Copy failed'; }
+    setTimeout(() => { copy.textContent = 'Copy email'; }, 1800);
+  });
+
+  /* highlight current section in the side nav */
+  const links = [...document.querySelectorAll('.panel nav a')];
+  const secs = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  if ('IntersectionObserver' in window) {
+    const navObs = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) links.forEach(a => a.classList.toggle('here', a.getAttribute('href') === '#' + e.target.id));
+    }), {rootMargin:'-40% 0px -55% 0px'});
+    secs.forEach(s => navObs.observe(s));
+  }
+}
+</script>
+</body>
+</html>
